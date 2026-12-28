@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>销售分析 · Visual Coding 数据看板 · 困难 · 门店销售分析看板</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #F2EFE9;
+  --surface: #FBFAF7;
+  --ink: #1C1917;
+  --ink-2: #57534E;
+  --line: #D9D4CB;
+  --grid: #E7E2D9;
+  --accent: #DC2626;
+  --on-accent: #FFFFFF;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --gap: 16px;
+  --gap-sm: 12px;
+  --border-w: 1px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+}
+.app {
+  height: 100vh;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--gap);
+}
+.topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gap); }
+.topbar h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+.topbar-meta { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.scope { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: var(--gap);
+  min-height: 0;
+}
+.filters, .card, .panel {
+  background: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+}
+.filters {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  animation: rise 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.filter-group h2, .panel-head h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.filter-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.filter-group > h2 { margin-bottom: 8px; }
+.filter-actions { display: inline-flex; gap: 12px; }
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+.chip .dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border: var(--border-w) solid var(--ink-2);
+  border-radius: 3px;
+  background: transparent;
+}
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip[aria-pressed="true"] .dot { background: var(--on-accent); border-color: var(--on-accent); }
+.chip:focus-visible, .link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 160ms var(--ease);
+}
+.link:hover { color: var(--ink); }
+.filter-note { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.filter-note + .filter-note { margin-top: -6px; }
+.filters .spacer { flex: 1 1 auto; min-height: 0; }
+.main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  min-height: 0;
+}
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-sm); }
+.card { padding: 14px 16px; animation: rise 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.card:nth-child(2) { animation-delay: 60ms; }
+.card:nth-child(3) { animation-delay: 120ms; }
+.card:nth-child(4) { animation-delay: 180ms; }
+.card-label { margin: 0; font-size: 15px; line-height: 22px; font-weight: 400; color: var(--ink-2); }
+.card-value { margin: 4px 0 0; display: flex; align-items: baseline; gap: 6px; }
+.num { font-size: 30px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num.is-empty { color: var(--ink-2); font-weight: 400; }
+.unit { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.panel {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: rise 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#panel-line { animation-delay: 120ms; }
+#panel-bar { animation-delay: 180ms; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gap); margin-bottom: 6px; }
+.panel-note { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.chart { flex: 1 1 auto; min-height: 0; position: relative; }
+.chart[hidden] { display: none; }
+.empty {
+  margin: auto;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-2);
+  text-align: center;
+}
+.empty[hidden] { display: none; }
+.empty span { display: block; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>门店销售分析看板</h1>
+      <p class="topbar-meta">销售分析 · Visual Coding 数据看板 · 困难</p>
+    </div>
+    <p class="scope" id="scope-line">—</p>
+  </header>
+
+  <div class="layout">
+    <aside class="filters" id="filters" aria-label="筛选器">
+      <section class="filter-group">
+        <h2>时间范围</h2>
+        <div class="chips" id="range-group" role="group" aria-label="时间范围">
+          <button type="button" class="chip" data-days="7" aria-pressed="false">近 7 天</button>
+          <button type="button" class="chip" data-days="14" aria-pressed="false">近 14 天</button>
+          <button type="button" class="chip" data-days="30" aria-pressed="false">近 30 天</button>
+          <button type="button" class="chip" data-days="45" aria-pressed="true">近 45 天</button>
+        </div>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head">
+          <h2>城市</h2>
+          <span class="filter-actions">
+            <button type="button" class="link" id="city-all">全选</button>
+            <button type="button" class="link" id="city-none">清空</button>
+          </span>
+        </div>
+        <div class="chips" id="city-group" role="group" aria-label="城市"></div>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head">
+          <h2>渠道</h2>
+        </div>
+        <div class="chips" id="channel-group" role="group" aria-label="渠道"></div>
+      </section>
+
+      <div class="spacer"></div>
+      <p class="filter-note">净销售额 = 销售额 − 折扣 − 退款</p>
+      <p class="filter-note">客单价 = 净销售额 ÷ 订单数</p>
+      <p class="filter-note">退款率 = 退款额 ÷ 销售额</p>
+      <p class="filter-note">退款按到账日归集，负净额标红。</p>
+      <p class="filter-note">合成样本，无真实订单与门店。</p>
+    </aside>
+
+    <main class="main">
+      <section class="cards" id="cards">
+        <article class="card" id="card-net" data-metric="net">
+          <h2 class="card-label">净销售额</h2>
+          <p class="card-value"><span class="num" id="val-net">—</span><span class="unit">元</span></p>
+        </article>
+        <article class="card" id="card-orders" data-metric="orders">
+          <h2 class="card-label">订单数</h2>
+          <p class="card-value"><span class="num" id="val-orders">—</span><span class="unit">单</span></p>
+        </article>
+        <article class="card" id="card-aov" data-metric="aov">
+          <h2 class="card-label">客单价</h2>
+          <p class="card-value"><span class="num" id="val-aov">—</span><span class="unit">元</span></p>
+        </article>
+        <article class="card" id="card-refund" data-metric="refund">
+          <h2 class="card-label">退款率</h2>
+          <p class="card-value"><span class="num" id="val-refund">—</span><span class="unit">%</span></p>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-line">
+        <header class="panel-head">
+          <h2>每日净销售额</h2>
+          <p class="panel-note">单位：元 · 负值在零线以下</p>
+        </header>
+        <div class="chart" id="chart-line"></div>
+        <p class="empty" id="empty-line" hidden><span>未选择城市或渠道</span><span>请在左侧至少勾选一个城市和一条渠道</span></p>
+      </section>
+
+      <section class="panel" id="panel-bar">
+        <header class="panel-head">
+          <h2>城市净销售额</h2>
+          <p class="panel-note">单位：元 · 按金额降序</p>
+        </header>
+        <div class="chart" id="chart-bar"></div>
+        <p class="empty" id="empty-bar" hidden><span>未选择城市或渠道</span><span>请在左侧至少勾选一个城市和一条渠道</span></p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="src/sales_data.js"></script>
+<script src="src/net.js"></script>
+<script src="src/board.js"></script>
+</body>
+</html>

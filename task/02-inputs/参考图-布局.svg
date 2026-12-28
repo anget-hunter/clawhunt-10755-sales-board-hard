@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-label="门店销售分析看板的布局参考图">
+  <title>门店销售分析看板 · 布局参考图（1440×900）</title>
+  <desc>自绘布局示意：筛选器在左，四张指标卡在右上，每日净销售额折线在上，城市净销售额柱状图在下。矩形坐标即 1440×900 视口下的区块位置。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; }
+    .t-title { font-size: 24px; font-weight: 600; fill: #1C1917; }
+    .t-head { font-size: 16px; font-weight: 600; fill: #1C1917; }
+    .t-body { font-size: 15px; fill: #57534E; }
+    .t-aux { font-size: 13px; fill: #57534E; }
+    .t-num { font-size: 30px; font-weight: 600; fill: #1C1917; }
+  </style>
+
+  <rect id="page" x="0" y="0" width="1440" height="900" fill="#F2EFE9"/>
+
+  <g id="topbar">
+    <text class="t-title" x="24" y="44">门店销售分析看板</text>
+    <text class="t-aux" x="24" y="66">销售分析 · Visual Coding 数据看板 · 困难</text>
+    <text class="t-aux" x="1416" y="66" text-anchor="end">2026-11-14 至 2026-12-28 · 6 个城市 · 3 条渠道</text>
+  </g>
+
+  <g id="sidebar">
+    <rect id="filters" x="24" y="86" width="248" height="794" rx="12" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-head" x="40" y="118">时间范围</text>
+    <rect x="40" y="130" width="104" height="34" rx="8" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-body" x="92" y="153" text-anchor="middle">近 7 天</text>
+    <rect x="152" y="130" width="104" height="34" rx="8" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-body" x="204" y="153" text-anchor="middle">近 14 天</text>
+    <rect x="40" y="172" width="104" height="34" rx="8" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-body" x="92" y="195" text-anchor="middle">近 30 天</text>
+    <rect x="152" y="172" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="204" y="195" text-anchor="middle" fill="#FFFFFF">近 45 天</text>
+    <text class="t-head" x="40" y="244">城市</text>
+    <text class="t-aux" x="256" y="244" text-anchor="end">全选　清空</text>
+    <rect x="40" y="256" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="92" y="279" text-anchor="middle" fill="#FFFFFF">蓁湾市</text>
+    <rect x="152" y="256" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="204" y="279" text-anchor="middle" fill="#FFFFFF">葳湾市</text>
+    <rect x="40" y="298" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="92" y="321" text-anchor="middle" fill="#FFFFFF">葳岭市</text>
+    <rect x="152" y="298" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="204" y="321" text-anchor="middle" fill="#FFFFFF">汀霭市</text>
+    <rect x="40" y="340" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="92" y="363" text-anchor="middle" fill="#FFFFFF">蒹屿市</text>
+    <rect x="152" y="340" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="204" y="363" text-anchor="middle" fill="#FFFFFF">蒹原市</text>
+    <text class="t-head" x="40" y="412">渠道</text>
+    <rect x="40" y="424" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="92" y="447" text-anchor="middle" fill="#FFFFFF">线上</text>
+    <rect x="152" y="424" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="204" y="447" text-anchor="middle" fill="#FFFFFF">门店</text>
+    <rect x="40" y="466" width="104" height="34" rx="8" fill="#DC2626"/>
+    <text class="t-body" x="92" y="489" text-anchor="middle" fill="#FFFFFF">团购</text>
+    <text class="t-aux" x="40" y="826">口径：净销售额 = 销售额 − 折扣 − 退款</text>
+    <text class="t-aux" x="40" y="846">客单价 = 净销售额 ÷ 订单数</text>
+    <text class="t-aux" x="40" y="866">退款率 = 退款额 ÷ 销售额</text>
+  </g>
+
+  <g id="metric-cards">
+    <rect id="cards" x="288" y="86" width="1128" height="92" fill="none"/>
+    <rect id="card-net" x="288" y="86" width="273" height="92" rx="12" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-body" x="304" y="114">净销售额</text>
+    <text class="t-num" x="304" y="158">12,821,181.02</text>
+    <rect id="card-orders" x="573" y="86" width="273" height="92" rx="12" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-body" x="589" y="114">订单数</text>
+    <text class="t-num" x="589" y="158">61,243</text>
+    <rect id="card-aov" x="858" y="86" width="273" height="92" rx="12" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-body" x="874" y="114">客单价</text>
+    <text class="t-num" x="874" y="158">209.35</text>
+    <rect id="card-refund" x="1143" y="86" width="273" height="92" rx="12" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-body" x="1159" y="114">退款率</text>
+    <text class="t-num" x="1159" y="158">6.14</text>
+  </g>
+
+  <g id="line-panel">
+    <rect id="panel-line" x="288" y="194" width="1128" height="335" rx="12" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-head" x="304" y="222">每日净销售额</text>
+    <text class="t-aux" x="1400" y="222" text-anchor="end">单位：元 · 负值在零线以下</text>
+    <g stroke="#E7E2D9" stroke-width="1">
+      <line x1="381" y1="253" x2="1379" y2="253"/>
+      <line x1="381" y1="300" x2="1379" y2="300"/>
+      <line x1="381" y1="347" x2="1379" y2="347"/>
+      <line x1="381" y1="394" x2="1379" y2="394"/>
+    </g>
+    <line x1="381" y1="441" x2="1379" y2="441" stroke="#57534E" stroke-width="1"/>
+    <polyline fill="none" stroke="#1C1917" stroke-width="2"
+      points="381,296 426,300 471,306 516,298 561,290 606,284 651,288 696,280 741,286 786,294 831,300 876,304 921,312 966,316 1011,300 1056,288 1101,282 1146,290 1191,300 1236,308 1281,312 1303,430 1326,462 1349,300 1371,296"/>
+    <circle cx="1326" cy="462" r="4.5" fill="#DC2626" stroke="#FBFAF7" stroke-width="2"/>
+    <text class="t-aux" x="372" y="258" text-anchor="end">400,000</text>
+    <text class="t-aux" x="372" y="445" text-anchor="end">0</text>
+    <text class="t-aux" x="372" y="490" text-anchor="end">−100,000</text>
+    <text class="t-aux" x="381" y="508" text-anchor="middle">11-14</text>
+    <text class="t-aux" x="1379" y="508" text-anchor="middle">12-28</text>
+  </g>
+
+  <g id="bar-panel">
+    <rect id="panel-bar" x="288" y="545" width="1128" height="335" rx="12" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <text class="t-head" x="304" y="573">城市净销售额</text>
+    <text class="t-aux" x="1400" y="573" text-anchor="end">单位：元 · 按金额降序</text>
+    <g stroke="#E7E2D9" stroke-width="1">
+      <line x1="381" y1="604" x2="1379" y2="604"/>
+      <line x1="381" y1="651" x2="1379" y2="651"/>
+      <line x1="381" y1="698" x2="1379" y2="698"/>
+      <line x1="381" y1="745" x2="1379" y2="745"/>
+    </g>
+    <line x1="381" y1="792" x2="1379" y2="792" stroke="#D9D4CB" stroke-width="1"/>
+    <rect x="442" y="621" width="44" height="171" rx="4" fill="#1C1917"/>
+    <rect x="608" y="653" width="44" height="139" rx="4" fill="#1C1917"/>
+    <rect x="774" y="684" width="44" height="108" rx="4" fill="#1C1917"/>
+    <rect x="941" y="710" width="44" height="82" rx="4" fill="#1C1917"/>
+    <rect x="1107" y="732" width="44" height="60" rx="4" fill="#1C1917"/>
+    <rect x="1273" y="751" width="44" height="41" rx="4" fill="#1C1917"/>
+    <text class="t-aux" x="464" y="838" text-anchor="middle">蓁湾市</text>
+    <text class="t-aux" x="630" y="838" text-anchor="middle">葳湾市</text>
+    <text class="t-aux" x="796" y="838" text-anchor="middle">葳岭市</text>
+    <text class="t-aux" x="963" y="838" text-anchor="middle">汀霭市</text>
+    <text class="t-aux" x="1129" y="838" text-anchor="middle">蒹屿市</text>
+    <text class="t-aux" x="1295" y="838" text-anchor="middle">蒹原市</text>
+  </g>
+
+  <g id="palette" transform="translate(40 560)">
+    <text class="t-aux" x="0" y="0">色板</text>
+    <rect class="swatch" data-token="--bg" x="0" y="10" width="24" height="24" rx="4" fill="#F2EFE9" stroke="#D9D4CB"/>
+    <rect class="swatch" data-token="--surface" x="32" y="10" width="24" height="24" rx="4" fill="#FBFAF7" stroke="#D9D4CB"/>
+    <rect class="swatch" data-token="--ink" x="64" y="10" width="24" height="24" rx="4" fill="#1C1917"/>
+    <rect class="swatch" data-token="--ink-2" x="96" y="10" width="24" height="24" rx="4" fill="#57534E"/>
+    <rect class="swatch" data-token="--line" x="128" y="10" width="24" height="24" rx="4" fill="#D9D4CB"/>
+    <rect class="swatch" data-token="--grid" x="160" y="10" width="24" height="24" rx="4" fill="#E7E2D9"/>
+    <rect class="swatch" data-token="--accent" x="192" y="10" width="24" height="24" rx="4" fill="#DC2626"/>
+  </g>
+</svg>
